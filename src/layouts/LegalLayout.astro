@@ -1,0 +1,277 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, withBase } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lead: string;
+}
+
+const { title, description, lead } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="legal">
+    <header class="legal__hero">
+      <div class="container container--narrow">
+        <a class="legal__back" href={withBase('/')}>
+          <Icon name="arrow-right" size={14} />
+          Voltar ao início
+        </a>
+
+        <p class="legal__eyebrow">
+          <span class="legal__eyebrow-num" aria-hidden="true">
+            <Icon name="sparkle" size={11} />
+          </span>
+          Institucional
+          <span class="legal__eyebrow-line" aria-hidden="true"></span>
+        </p>
+
+        <h1 class="legal__title">{title}</h1>
+        <p class="legal__meta">Última atualização: {site.legal.updatedAt}</p>
+      </div>
+    </header>
+
+    <div class="legal__body">
+      <div class="container container--narrow">
+        <div class="legal-prose">
+          <p class="legal__lead">{lead}</p>
+          <slot />
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    background-color: var(--off-white);
+  }
+
+  .legal__hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(72px + clamp(2.6rem, 6vw, 4.8rem));
+    padding-bottom: clamp(2.4rem, 5vw, 3.8rem);
+    background:
+      radial-gradient(52% 80% at 92% 10%, rgba(217, 189, 181, 0.34), transparent 70%),
+      var(--off-white);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .legal__hero::after {
+    content: '§';
+    position: absolute;
+    top: 50%;
+    right: clamp(1rem, 7vw, 6rem);
+    color: rgba(166, 139, 114, 0.16);
+    font-family: var(--font-display);
+    font-size: clamp(9rem, 22vw, 17rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1;
+    transform: translateY(-42%);
+    pointer-events: none;
+  }
+
+  .legal__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: clamp(1.9rem, 4vw, 2.8rem);
+    color: var(--taupe);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .legal__back :global(.icon) {
+    color: var(--champagne);
+    transform: rotate(180deg);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .legal__back:hover {
+    color: var(--brown);
+  }
+
+  .legal__back:hover :global(.icon) {
+    transform: rotate(180deg) translateX(3px);
+  }
+
+  .legal__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+    color: var(--taupe);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .legal__eyebrow-num {
+    display: inline-flex;
+    align-items: center;
+    color: var(--champagne);
+  }
+
+  .legal__eyebrow-line {
+    width: 2.4rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+
+  .legal__title {
+    position: relative;
+    z-index: 1;
+    max-width: 15ch;
+    margin-bottom: 1.15rem;
+    font-size: clamp(2.75rem, 6.4vw, 4.9rem);
+    line-height: 0.98;
+  }
+
+  .legal__meta {
+    color: var(--taupe);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .legal__body {
+    padding-block: clamp(2.8rem, 6vw, 4.8rem) clamp(4rem, 8vw, 6.5rem);
+    background-color: var(--white);
+  }
+
+  /* Conteúdo editorial das páginas legais */
+  .legal__lead {
+    max-width: 46ch;
+    margin-bottom: clamp(2.2rem, 4vw, 3rem);
+    color: var(--brown);
+    font-family: var(--font-display);
+    font-size: clamp(1.42rem, 2.4vw, 1.78rem);
+    font-weight: 500;
+    line-height: 1.34;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+
+  .legal-prose :global(h2) {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: clamp(2.2rem, 4vw, 2.9rem);
+    margin-bottom: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-soft);
+    font-size: clamp(1.6rem, 2.5vw, 1.98rem);
+    line-height: 1.14;
+  }
+
+  .legal-prose :global(h2:first-of-type) {
+    margin-top: 0;
+  }
+
+  .legal-prose :global(h2 > span) {
+    flex: none;
+    color: var(--taupe);
+    font-size: 0.98rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .legal-prose :global(p) {
+    max-width: 68ch;
+    margin-bottom: 1.05rem;
+    color: #6a5c53;
+    font-size: 0.95rem;
+    line-height: 1.86;
+  }
+
+  .legal-prose :global(strong) {
+    color: var(--brown);
+    font-weight: 600;
+  }
+
+  .legal-prose :global(a) {
+    color: var(--brown);
+    text-decoration: underline;
+    text-decoration-color: var(--champagne);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition:
+      color 0.3s ease,
+      text-decoration-color 0.3s ease;
+  }
+
+  .legal-prose :global(a:hover) {
+    color: var(--champagne);
+    text-decoration-color: var(--brown);
+  }
+
+  .legal-prose :global(ul) {
+    display: grid;
+    gap: 0.55rem;
+    max-width: 68ch;
+    margin: 0.4rem 0 1.25rem;
+  }
+
+  .legal-prose :global(li) {
+    position: relative;
+    padding-left: 1.3rem;
+    color: #6a5c53;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .legal-prose :global(li::before) {
+    content: '';
+    position: absolute;
+    top: 0.78em;
+    left: 0.1rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--champagne);
+  }
+
+  .legal-prose :global(.legal-callout) {
+    max-width: 68ch;
+    margin-top: 1.6rem;
+    padding: 1.35rem 1.5rem;
+    border: 1px solid rgba(166, 139, 114, 0.28);
+    border-radius: var(--radius-md);
+    background-color: var(--off-white);
+  }
+
+  .legal-prose :global(.legal-callout p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .legal-prose :global(.legal-callout__label) {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--taupe);
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .legal-prose :global(.legal-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+  }
+</style>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mulheres Plenas">
+  <rect width="64" height="64" rx="14" fill="#493D39"/>
+  <g transform="translate(8 8)" fill="none" stroke="#E9D6CD" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.5 41V21.5C9.5 13.4 16.1 7 24 7s14.5 6.4 14.5 14.5V41" stroke-width="2"/>
+    <path d="M4 41h40" stroke-width="2"/>
+    <path d="M16.5 30.5a7.5 7.5 0 0 1 15 0Z" fill="#D9BDB5" stroke="none"/>
+    <path d="M12.5 30.5h23" stroke-width="2"/>
+    <path d="M24 16.6v3.3M18 18.8l1.7 2.2M30 18.8l-1.7 2.2" stroke-width="1.6" opacity=".75"/>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../data/site';
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="Não encontramos a página que você procura. Volte ao início e descubra o Programa Mulheres Plenas."
+  noindex
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="container not-found__inner">
+      <p class="not-found__code" aria-hidden="true">
+        <span>4</span>
+        <span class="not-found__sun"></span>
+        <span>4</span>
+      </p>
+
+      <p class="not-found__eyebrow">
+        <span class="not-found__star" aria-hidden="true">
+          <Icon name="sparkle" size={11} />
+        </span>
+        Página não encontrada
+      </p>
+
+      <h1 class="not-found__title" id="not-found-title">
+        Às vezes, um desvio também é um <em>convite.</em>
+      </h1>
+
+      <p class="not-found__text">
+        O endereço que você procura não existe ou foi movido. Mas você está a um
+        passo do lugar certo: aqui, há um espaço preparado para a sua história.
+      </p>
+
+      <div class="not-found__actions">
+        <a class="btn btn--primary" href={withBase('/')}>
+          <Icon name="arrow-right" size={15} />
+          Voltar ao início
+        </a>
+        <a class="btn btn--outline" href={`${withBase('/')}#programa`}>Conhecer o programa</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    align-items: center;
+    min-height: 82svh;
+    padding-top: calc(72px + 3.5rem);
+    padding-bottom: clamp(3.5rem, 8vw, 6rem);
+    background:
+      radial-gradient(50% 62% at 84% 24%, rgba(217, 189, 181, 0.42), transparent 70%),
+      var(--off-white);
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .not-found__code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15em;
+    margin-bottom: 1.6rem;
+    color: var(--brown);
+    font-family: var(--font-display);
+    font-size: clamp(5.2rem, 17vw, 9.5rem);
+    font-weight: 500;
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+  }
+
+  .not-found__sun {
+    position: relative;
+    width: 0.5em;
+    height: 0.5em;
+    margin-inline: 0.02em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 32%, #fdf6f0, #ecd8cb 44%, var(--rose) 82%, #c7a590);
+    box-shadow: 0 22px 44px -26px rgba(166, 139, 114, 0.9);
+  }
+
+  .not-found__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+    color: var(--taupe);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .not-found__star {
+    display: inline-flex;
+    align-items: center;
+    color: var(--champagne);
+  }
+
+  .not-found__title {
+    max-width: 17ch;
+    margin-bottom: 1.35rem;
+    font-size: clamp(2.45rem, 5.4vw, 4rem);
+    line-height: 1.02;
+  }
+
+  .not-found__text {
+    max-width: 34rem;
+    margin-bottom: 2rem;
+    color: var(--taupe);
+    font-size: 0.96rem;
+    line-height: 1.86;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.72rem;
+  }
+</style>

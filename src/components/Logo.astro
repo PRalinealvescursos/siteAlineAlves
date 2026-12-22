@@ -1,0 +1,23 @@
+---
+import Mark from './Mark.astro';
+import { withBase } from '../data/site';
+
+interface Props {
+  href?: string;
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { href = withBase('/'), tone = 'dark', class: className = '' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['logo', { 'logo--light': tone === 'light' }, className]}
+>
+  <Mark class="logo__mark" />
+  <span class="logo__text">
+    <span class="logo__name">Mulheres Plenas</span>
+    <span class="logo__sub">por Pra. Aline Alves</span>
+  </span>
+</a>

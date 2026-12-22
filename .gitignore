@@ -1,0 +1,13 @@
+# dependências
+node_modules/
+
+# build e caches do Astro
+dist/
+.astro/
+
+# ambiente e sistema
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log

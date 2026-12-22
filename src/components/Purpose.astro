@@ -1,0 +1,211 @@
+---
+import Icon from './Icon.astro';
+import { pillars } from '../data/site';
+---
+
+<section class="purpose section section--paper" id="proposito" aria-labelledby="purpose-title">
+  <div class="container">
+    <div class="chapter" data-reveal>
+      <span class="chapter__num">02</span>
+      <span class="chapter__label">Nosso propósito</span>
+      <span class="chapter__line" aria-hidden="true"></span>
+    </div>
+
+    <div class="purpose__head">
+      <h2 class="purpose__title" id="purpose-title" data-reveal>
+        Pequenas ações podem conduzir a <em>grandes transformações.</em>
+      </h2>
+
+      <div class="purpose__intro" data-reveal style="--reveal-delay: 130ms">
+        <Icon name="sparkle" size={16} class="purpose__star" />
+        <p>
+          Acreditamos que Deus age no cotidiano. Por isso, nosso propósito é
+          ajudar cada mulher a dar passos concretos — ainda que pequenos — em
+          direção à identidade, à fé e ao propósito que Ele preparou para ela.
+        </p>
+        <span class="purpose__sign">Pra. Aline Alves</span>
+      </div>
+    </div>
+
+    <ul class="pillars" role="list">
+      {
+        pillars.map((pillar, index) => (
+          <li
+            class="pillar"
+            data-reveal
+            style={`--reveal-delay: ${index * 60}ms`}
+          >
+            <span class="pillar__icon" aria-hidden="true">
+              <Icon name={pillar.icon} size={32} strokeWidth={1.25} />
+            </span>
+            <h3 class="pillar__title">{pillar.title}</h3>
+            <p class="pillar__text">{pillar.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .purpose {
+    overflow: clip;
+    background-color: var(--off-white);
+  }
+
+  .purpose::before {
+    content: '';
+    position: absolute;
+    top: -14rem;
+    right: -12rem;
+    width: 34rem;
+    height: 34rem;
+    border: 1px solid rgba(166, 139, 114, 0.16);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .purpose__head {
+    display: grid;
+    gap: 1.8rem;
+    margin-bottom: clamp(2.8rem, 5vw, 4.3rem);
+  }
+
+  .purpose__title {
+    max-width: 17ch;
+    font-size: clamp(2.6rem, 5.4vw, 4.45rem);
+  }
+
+  .purpose__intro {
+    position: relative;
+    padding-left: 1.45rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .purpose__star {
+    margin-bottom: 0.85rem;
+    color: var(--champagne);
+  }
+
+  .purpose__intro p {
+    max-width: 28rem;
+    color: var(--taupe);
+    font-size: 0.95rem;
+    line-height: 1.86;
+  }
+
+  .purpose__sign {
+    display: inline-block;
+    margin-top: 0.9rem;
+    color: var(--brown);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background-color: var(--line);
+  }
+
+  .pillar {
+    padding: 1.9rem 0;
+    background-color: var(--off-white);
+  }
+
+  .pillar__icon {
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-bottom: 1.3rem;
+    border: 1px solid rgba(166, 139, 114, 0.4);
+    border-radius: 50%;
+    color: var(--champagne);
+    transition:
+      background-color 0.4s var(--ease),
+      border-color 0.4s var(--ease),
+      color 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+
+  .pillar:hover .pillar__icon {
+    border-color: var(--brown);
+    background-color: var(--brown);
+    color: var(--rose);
+    transform: translateY(-3px);
+  }
+
+  .pillar__title {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+    line-height: 1.1;
+  }
+
+  .pillar__text {
+    max-width: 29ch;
+    color: var(--taupe);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  @media (min-width: 640px) {
+    .pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pillar {
+      padding: 2.2rem 2rem 2.35rem;
+    }
+
+    .pillar:nth-child(odd) {
+      padding-left: 0;
+    }
+
+    .pillar:nth-child(even) {
+      padding-right: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .purpose__head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+      column-gap: clamp(1.5rem, 2.2vw, 2.25rem);
+    }
+
+    .purpose__title {
+      grid-column: 1 / span 7;
+      font-size: clamp(3.1rem, 4.8vw, 4.5rem);
+    }
+
+    .purpose__intro {
+      grid-column: 9 / span 4;
+      align-self: end;
+      margin-bottom: 0.45rem;
+    }
+
+    .pillars {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pillar:nth-child(n) {
+      padding: 2.35rem 2.5rem 2.5rem;
+    }
+
+    .pillar:nth-child(3n + 1) {
+      padding-left: 0;
+    }
+
+    .pillar:nth-child(3n) {
+      padding-right: 0;
+    }
+  }
+</style>

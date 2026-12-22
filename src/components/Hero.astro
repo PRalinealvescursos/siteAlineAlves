@@ -1,0 +1,683 @@
+---
+import { Image } from 'astro:assets';
+import alinePortrait from '../assets/images/aline-alves.png';
+import Seal from './Seal.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__wash" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="hero__kicker">
+        <span class="hero__kicker-line" aria-hidden="true"></span>
+        Projeto Despertar
+        <span class="hero__kicker-sep" aria-hidden="true">·</span>
+        por Pra. Aline Alves
+      </p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line"><span>Descubra a mulher</span></span>
+        <span class="hero__line"><span>que Deus criou</span></span>
+        <span class="hero__line"><span>para <em>você ser.</em></span></span>
+      </h1>
+
+      <p class="hero__subtitle">
+        Uma jornada de fé, identidade e transformação para mulheres que desejam
+        viver plenamente o propósito de Deus para suas vidas.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#programa">
+          Conheça o programa
+          <Icon name="arrow-down" size={15} class="icon--arrow" />
+        </a>
+        <a class="btn btn--outline" href="#sobre">Conheça a Aline</a>
+      </div>
+
+      <p class="hero__verse">
+        <Icon name="sparkle" size={12} />
+        <span class="hero__verse-text">“Você é preciosa aos olhos de Deus.”</span>
+        <span class="hero__verse-ref">Isaías 43:4</span>
+      </p>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__stage">
+        <div class="hero__rings" aria-hidden="true">
+          <svg viewBox="0 0 600 600" fill="none">
+            <circle cx="300" cy="300" r="286" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"></circle>
+            <circle cx="300" cy="300" r="236" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"></circle>
+            <circle cx="300" cy="300" r="188" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"></circle>
+            <circle cx="300" cy="300" r="140" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"></circle>
+          </svg>
+        </div>
+
+        <div class="hero__sun" aria-hidden="true"></div>
+        <div class="hero__arch-outline" aria-hidden="true"></div>
+        <div class="hero__arch" aria-hidden="true"></div>
+
+        <div class="hero__portrait-wrap">
+          <Image
+            src={alinePortrait}
+            alt="Pra. Aline Alves sorrindo, usando óculos de grau e roupa preta, sentada com a mão apoiada no queixo."
+            widths={[480, 720, 899]}
+            sizes="(min-width: 1024px) 52vw, (min-width: 560px) 72vw, 130vw"
+            format="webp"
+            quality={86}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+
+        <Seal id="hero-seal" class="hero__seal" />
+
+        <div class="hero__caption">
+          <span class="hero__caption-line" aria-hidden="true"></span>
+          <div>
+            <strong>Pra. Aline Alves</strong>
+            <small>Criadora do Programa Mulheres Plenas</small>
+          </div>
+        </div>
+
+        <span class="hero__vertical" aria-hidden="true">
+          Fé · Identidade · Propósito
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero__foot">
+    <a class="hero__scroll" href="#sobre">
+      <span class="hero__scroll-dot" aria-hidden="true"></span>
+      <span>Role para descobrir</span>
+      <Icon name="arrow-down" size={14} />
+    </a>
+    <p class="hero__foot-note">Do despertar à plenitude.</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: calc(var(--header-height) + 2.1rem);
+    background-color: var(--off-white);
+  }
+
+  .hero__wash {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(58% 50% at 86% 28%, rgba(217, 189, 181, 0.5), transparent 72%),
+      radial-gradient(46% 44% at 2% 92%, rgba(255, 255, 255, 0.9), transparent 72%);
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 2;
+    max-width: 43rem;
+  }
+
+  .hero__kicker {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+    margin-bottom: 1.2rem;
+    color: var(--taupe);
+    font-size: 0.62rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .hero__kicker-line {
+    display: inline-block;
+    width: 1.9rem;
+    height: 1px;
+    background-color: var(--champagne);
+  }
+
+  .hero__kicker-sep {
+    color: var(--champagne);
+  }
+
+  .hero__title {
+    margin-bottom: 1.3rem;
+    font-size: clamp(2.85rem, 12vw, 4.6rem);
+    font-weight: 500;
+    line-height: 0.97;
+    letter-spacing: -0.024em;
+  }
+
+  .hero__line {
+    display: block;
+    overflow: hidden;
+    margin-bottom: -0.09em;
+    padding-bottom: 0.09em;
+  }
+
+  .hero__line > span {
+    display: inline-block;
+  }
+
+  .hero__title em {
+    font-weight: 500;
+  }
+
+  .hero__subtitle {
+    max-width: 31rem;
+    margin-bottom: 1.65rem;
+    color: var(--taupe);
+    font-size: 0.97rem;
+    line-height: 1.85;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero__verse {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+    color: var(--brown);
+    line-height: 1.4;
+  }
+
+  .hero__verse :global(.icon) {
+    flex: none;
+    color: var(--champagne);
+  }
+
+  .hero__verse-text {
+    font-family: var(--font-display);
+    font-size: 1.14rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .hero__verse-ref {
+    color: var(--taupe);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Composição visual: arco, sol nascente e retrato real */
+  .hero__visual {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__stage {
+    position: relative;
+    width: 100%;
+    max-width: 26rem;
+    height: clamp(30rem, 132vw, 35rem);
+    margin-inline: auto;
+  }
+
+  .hero__rings {
+    position: absolute;
+    top: -10%;
+    right: -34%;
+    z-index: 0;
+    width: 118%;
+    color: var(--champagne);
+    pointer-events: none;
+  }
+
+  .hero__rings svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero__sun {
+    position: absolute;
+    top: 4%;
+    right: -3%;
+    z-index: 1;
+    width: 43%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 36% 32%,
+      #fbf4ee 0%,
+      #eeddce 38%,
+      #d6b9a5 76%,
+      #c7a590 100%
+    );
+    box-shadow: 0 30px 60px -34px rgba(166, 139, 114, 0.8);
+  }
+
+  .hero__arch-outline {
+    position: absolute;
+    right: 1%;
+    bottom: 1.7rem;
+    z-index: 1;
+    width: 78%;
+    height: 81%;
+    border: 1px solid rgba(166, 139, 114, 0.5);
+    border-radius: 999px 999px 14px 14px;
+    transform: rotate(3.2deg);
+    transform-origin: bottom center;
+  }
+
+  .hero__arch {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    z-index: 2;
+    width: 78%;
+    height: 87%;
+    overflow: hidden;
+    border-radius: 999px 999px 14px 14px;
+    background: linear-gradient(160deg, #efdfd9 0%, var(--rose) 46%, #c6a69c 100%);
+    box-shadow: 0 38px 64px -38px rgba(73, 61, 57, 0.45);
+  }
+
+  .hero__arch::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: inherit;
+  }
+
+  .hero__portrait-wrap {
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    z-index: 4;
+    width: 109%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 30px 32px rgba(73, 61, 57, 0.2));
+  }
+
+  .hero__portrait-wrap :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero__seal {
+    position: absolute;
+    bottom: 6.9rem;
+    left: -0.15rem;
+    z-index: 5;
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+
+  .hero__caption {
+    position: absolute;
+    bottom: 0.55rem;
+    left: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    max-width: 13.8rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(166, 139, 114, 0.22);
+    border-radius: 7px;
+    background-color: rgba(247, 241, 233, 0.94);
+    box-shadow: 0 18px 34px -24px rgba(73, 61, 57, 0.5);
+  }
+
+  .hero__caption-line {
+    flex: none;
+    width: 1.5px;
+    height: 2.1rem;
+    background-color: var(--champagne);
+  }
+
+  .hero__caption strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.16rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    color: var(--brown);
+  }
+
+  .hero__caption small {
+    display: block;
+    margin-top: 0.24rem;
+    color: var(--taupe);
+    font-size: 0.52rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .hero__vertical {
+    display: none;
+  }
+
+  .hero__foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.75rem;
+    padding-top: 1.05rem;
+    padding-bottom: 1.35rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--taupe);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+  }
+
+  .hero__scroll:hover {
+    color: var(--brown);
+  }
+
+  .hero__scroll :global(.icon) {
+    color: var(--champagne);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .hero__scroll:hover :global(.icon) {
+    transform: translateY(3px);
+  }
+
+  .hero__scroll-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--champagne);
+    box-shadow: 0 0 0 0 rgba(166, 139, 114, 0.55);
+    animation: hero-dot 2.6s ease-out infinite;
+  }
+
+  .hero__foot-note {
+    display: none;
+    color: var(--taupe);
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  @keyframes hero-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgba(166, 139, 114, 0.5);
+    }
+    65%,
+    100% {
+      box-shadow: 0 0 0 8px rgba(166, 139, 114, 0);
+    }
+  }
+
+  /* Entrada orquestrada do hero (somente com JS) */
+  @keyframes hero-line {
+    from {
+      transform: translate3d(0, 112%, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-arch {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scaleY(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scaleY(1);
+    }
+  }
+
+  @keyframes hero-portrait {
+    from {
+      opacity: 0;
+      transform: translate3d(-50%, 34px, 0) scale(0.975);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes hero-seal {
+    from {
+      opacity: 0;
+      transform: scale(0.82) rotate(-14deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  :global(.js) .hero__kicker {
+    animation: hero-fade 0.9s var(--ease) both 0.1s;
+  }
+
+  :global(.js) .hero__title .hero__line:nth-child(1) > span {
+    animation: hero-line 1.1s var(--ease) both 0.18s;
+  }
+
+  :global(.js) .hero__title .hero__line:nth-child(2) > span {
+    animation: hero-line 1.1s var(--ease) both 0.3s;
+  }
+
+  :global(.js) .hero__title .hero__line:nth-child(3) > span {
+    animation: hero-line 1.1s var(--ease) both 0.42s;
+  }
+
+  :global(.js) .hero__subtitle {
+    animation: hero-fade 0.95s var(--ease) both 0.62s;
+  }
+
+  :global(.js) .hero__actions {
+    animation: hero-fade 0.95s var(--ease) both 0.76s;
+  }
+
+  :global(.js) .hero__verse {
+    animation: hero-fade 0.95s var(--ease) both 0.9s;
+  }
+
+  :global(.js) .hero__rings,
+  :global(.js) .hero__sun {
+    animation: hero-fade 1.4s var(--ease) both 0.4s;
+  }
+
+  :global(.js) .hero__arch {
+    animation: hero-arch 1.2s var(--ease) both 0.32s;
+  }
+
+  :global(.js) .hero__arch-outline {
+    animation: hero-fade 1.2s var(--ease) both 0.62s;
+  }
+
+  :global(.js) .hero__portrait-wrap {
+    animation: hero-portrait 1.25s var(--ease) both 0.46s;
+  }
+
+  :global(.js) .hero__seal {
+    animation: hero-seal 1s var(--ease) both 1s;
+  }
+
+  :global(.js) .hero__caption {
+    animation: hero-fade 1s var(--ease) both 1.12s;
+  }
+
+  @media (min-width: 560px) {
+    .hero__foot-note {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100svh;
+      padding-top: calc(var(--header-height) + 3rem);
+    }
+
+    .hero__inner {
+      flex: 1;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      column-gap: clamp(1rem, 2.2vw, 2.25rem);
+      width: 100%;
+    }
+
+    .hero__copy {
+      padding-bottom: 1rem;
+    }
+
+    .hero__kicker {
+      margin-bottom: 1.7rem;
+      font-size: 0.64rem;
+    }
+
+    .hero__title {
+      margin-bottom: 1.8rem;
+      font-size: clamp(4.1rem, 5.75vw, 5.85rem);
+    }
+
+    .hero__subtitle {
+      margin-bottom: 2.15rem;
+      font-size: 1.01rem;
+    }
+
+    .hero__actions {
+      margin-bottom: 2rem;
+    }
+
+    .hero__stage {
+      max-width: 31rem;
+      height: clamp(33rem, 43vw, 38.5rem);
+      margin-right: 0;
+      margin-left: auto;
+    }
+
+    .hero__portrait-wrap {
+      left: 47%;
+      width: 120%;
+    }
+
+    .hero__arch {
+      right: 9%;
+      width: 77%;
+      height: 87%;
+    }
+
+    .hero__arch-outline {
+      right: 5.5%;
+      width: 77%;
+      height: 84%;
+    }
+
+    .hero__sun {
+      top: 3%;
+      right: -2%;
+      width: 44%;
+    }
+
+    .hero__rings {
+      top: -12%;
+      right: -36%;
+      width: 116%;
+    }
+
+    .hero__seal {
+      bottom: 7.4rem;
+      left: -1.1rem;
+      width: 7.6rem;
+      height: 7.6rem;
+    }
+
+    .hero__caption {
+      bottom: 1.5rem;
+      left: -0.5rem;
+    }
+
+    .hero__vertical {
+      position: absolute;
+      right: -1.7rem;
+      bottom: 12rem;
+      z-index: 3;
+      display: block;
+      color: var(--taupe);
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      opacity: 0.86;
+    }
+
+    .hero__foot {
+      margin-top: 1.25rem;
+      padding-bottom: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1120px) {
+    .hero__vertical {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .hero__stage {
+      max-width: 33rem;
+    }
+
+    .hero__seal {
+      left: -1.65rem;
+    }
+  }
+</style>

@@ -1,0 +1,436 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { navItems, site, whatsappUrl, withBase } from '../data/site';
+
+interface Props {
+  /** true nas páginas internas (Política, Termos) */
+  solid?: boolean;
+}
+
+const { solid = false } = Astro.props;
+
+const hrefFor = (hash: string) => (solid ? `${withBase('/')}${hash}` : hash);
+const logoHref = solid ? withBase('/') : '#inicio';
+---
+
+<header
+  class:list={['site-header', { 'is-solid': solid }]}
+  data-header
+>
+  <div class="container site-header__inner">
+    <Logo href={logoHref} class="site-header__logo" />
+
+    <nav class="site-header__nav" aria-label="Navegação principal">
+      <ul class="site-header__list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                class="site-header__link"
+                href={hrefFor(item.href)}
+                data-nav-link={solid ? undefined : item.id}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a
+        class="btn btn--outline site-header__cta"
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Quero participar
+        <Icon name="arrow-up-right" size={14} class="icon--diagonal" />
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="menu-toggle__label" data-menu-label>Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  class="mobile-nav"
+  id="mobile-nav"
+  data-mobile-nav
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu de navegação"
+  aria-hidden="true"
+  inert
+>
+  <div class="container mobile-nav__inner">
+    <nav aria-label="Navegação móvel">
+      <ol class="mobile-nav__list">
+        {
+          navItems.map((item, index) => (
+            <li style={`--i: ${index}`}>
+              <a
+                class="mobile-nav__link"
+                href={hrefFor(item.href)}
+                data-mobile-link
+              >
+                <span class="mobile-nav__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span>{item.label}</span>
+                <Icon
+                  name="arrow-up-right"
+                  size={20}
+                  class="mobile-nav__arrow icon--diagonal"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="mobile-nav__footer">
+      <a
+        class="btn btn--primary mobile-nav__cta"
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Quero conhecer o programa
+        <Icon name="arrow-up-right" size={15} class="icon--diagonal" />
+      </a>
+
+      <div class="mobile-nav__socials">
+        <a
+          class="link-underline"
+          href={site.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="instagram" size={16} />
+          Instagram
+        </a>
+        <a
+          class="link-underline"
+          href={site.social.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="youtube" size={16} />
+          YouTube
+        </a>
+      </div>
+
+      <p class="mobile-nav__verse">
+        “Pequenas ações podem conduzir a grandes transformações.”
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+    height: var(--header-height);
+    border-bottom: 1px solid transparent;
+    transition:
+      height 0.45s var(--ease),
+      background-color 0.45s var(--ease),
+      border-color 0.45s var(--ease),
+      backdrop-filter 0.45s var(--ease);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    height: 100%;
+  }
+
+  .site-header__nav {
+    display: none;
+  }
+
+  .site-header__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .site-header__link {
+    position: relative;
+    display: inline-block;
+    padding: 0.45rem 0;
+    color: var(--brown);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.035em;
+    transition: color 0.3s ease;
+  }
+
+  .site-header__link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background-color: var(--champagne);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .site-header__link:hover::after,
+  .site-header__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .site-header__link.is-active {
+    font-weight: 600;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .site-header__cta {
+    display: none;
+    min-height: 2.65rem;
+    padding: 0.72rem 1.15rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.13em;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0 0.25rem 0.35rem;
+    color: var(--brown);
+    font-family: var(--font-body);
+    font-size: 0.64rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .menu-toggle__icon {
+    position: relative;
+    display: inline-block;
+    width: 1.5rem;
+    height: 0.82rem;
+  }
+
+  .menu-toggle__icon span {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 1.4px;
+    background-color: currentColor;
+    transition:
+      transform 0.4s var(--ease),
+      top 0.4s var(--ease);
+  }
+
+  .menu-toggle__icon span:first-child {
+    top: 0;
+  }
+
+  .menu-toggle__icon span:last-child {
+    top: calc(100% - 1.4px);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:first-child {
+    top: 50%;
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__icon span:last-child {
+    top: 50%;
+    transform: rotate(-45deg);
+  }
+
+  .site-header.is-scrolled,
+  .site-header.is-solid,
+  :global(html.menu-open) .site-header {
+    height: 72px;
+    background-color: rgba(247, 241, 233, 0.9);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom-color: rgba(166, 139, 114, 0.22);
+  }
+
+  :global(html.menu-open) .site-header {
+    background-color: var(--off-white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+
+  /* Painel de navegação móvel */
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    padding-top: calc(72px + 1.35rem);
+    padding-bottom: 1.5rem;
+    overflow-y: auto;
+    background:
+      radial-gradient(110% 70% at 100% 0%, var(--rose-mist), transparent 58%),
+      var(--off-white);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.45s var(--ease),
+      transform 0.45s var(--ease),
+      visibility 0s linear 0.45s;
+  }
+
+  .mobile-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.45s var(--ease),
+      transform 0.45s var(--ease),
+      visibility 0s;
+  }
+
+  .mobile-nav__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.4rem;
+    min-height: 100%;
+  }
+
+  .mobile-nav__list li {
+    border-bottom: 1px solid var(--line-soft);
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s var(--ease),
+      transform 0.55s var(--ease);
+    transition-delay: calc(80ms + var(--i) * 55ms);
+  }
+
+  .mobile-nav.is-open .mobile-nav__list li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-nav__link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    padding: 0.95rem 0 0.9rem;
+    color: var(--brown);
+    font-family: var(--font-display);
+    font-size: clamp(2.05rem, 8.8vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.012em;
+  }
+
+  .mobile-nav__num {
+    flex: none;
+    width: 1.5rem;
+    color: var(--taupe);
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .mobile-nav__arrow {
+    align-self: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-left: auto;
+    color: var(--champagne);
+  }
+
+  .mobile-nav__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.3rem;
+  }
+
+  .mobile-nav__cta {
+    width: 100%;
+  }
+
+  .mobile-nav__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+  }
+
+  .mobile-nav__verse {
+    color: var(--taupe);
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 560px) {
+    .site-header__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__nav {
+      display: block;
+    }
+
+    .menu-toggle,
+    .mobile-nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 370px) {
+    .site-header__cta {
+      display: none;
+    }
+
+    .site-header :global(.logo__mark) {
+      width: 2.05rem;
+      height: 2.05rem;
+    }
+
+    .site-header :global(.logo__name) {
+      font-size: 1.34rem;
+    }
+  }
+</style>

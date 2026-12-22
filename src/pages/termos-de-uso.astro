@@ -1,0 +1,148 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import Icon from '../components/Icon.astro';
+import { whatsappUrl, withBase } from '../data/site';
+
+const termsMessage =
+  'Olá! Vim pelo site Mulheres Plenas e tenho uma dúvida sobre os Termos de Uso.';
+---
+
+<LegalLayout
+  title="Termos de Uso"
+  description="Conheça as condições para navegação e uso do site Mulheres Plenas, iniciativa da Pra. Aline Alves no contexto do Projeto Despertar."
+  lead="Ao acessar e navegar por este site, você declara que leu e concorda com os termos abaixo. Se não concordar com alguma condição, pedimos que não utilize o site."
+>
+  <section>
+    <h2 id="objetivo"><span>01</span> Objetivo do site</h2>
+    <p>
+      Este site tem finalidade informativa e institucional: apresentar o
+      Programa Mulheres Plenas, a trajetória da Pra. Aline Alves e o propósito
+      do Projeto Despertar. O conteúdo tem caráter educativo e reflexivo e não
+      constitui oferta comercial, proposta contratual ou aconselhamento
+      individual.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="programa"><span>02</span> Sobre o Programa Mulheres Plenas</h2>
+    <p>
+      O Programa Mulheres Plenas é um programa de transformação pessoal feminina
+      fundamentado nos princípios cristãos, no relacionamento com Cristo e no
+      reconhecimento da identidade e do propósito de cada mulher.
+    </p>
+    <p>
+      Informações sobre turmas, formato dos encontros, duração, valores e
+      condições de participação são fornecidas pela equipe no primeiro contato,
+      pelo WhatsApp. O acesso ao site ou o envio de uma mensagem não garantem
+      vaga e não estabelecem vínculo contratual entre você e o programa.
+    </p>
+    <div class="legal-callout">
+      <span class="legal-callout__label">Um cuidado importante</span>
+      <p>
+        O programa não substitui acompanhamento médico, psicológico,
+        psiquiátrico, jurídico ou financeiro. As reflexões e orientações
+        compartilhadas têm finalidade educacional e de desenvolvimento pessoal;
+        quando necessário, procure profissionais habilitados.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="resultados"><span>03</span> Resultados e depoimentos</h2>
+    <p>
+      Cada pessoa é única e os resultados dependem do seu contexto, da sua
+      dedicação e de fatores que não controlamos. Por isso, não garantimos
+      resultados específicos.
+    </p>
+    <p>
+      Eventuais depoimentos publicados neste site serão reais, autorizados pelas
+      participantes e representam experiências individuais, sem promessa de que
+      os mesmos resultados serão obtidos por outras pessoas.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="propriedade-intelectual"><span>04</span> Propriedade intelectual</h2>
+    <p>
+      A marca, a identidade visual, os textos, as fotografias, as ilustrações, o
+      layout e os demais conteúdos deste site são protegidos pela legislação de
+      propriedade intelectual e pertencem ao Mulheres Plenas ou a seus
+      respectivos titulares.
+    </p>
+    <p>
+      É permitido compartilhar links das nossas páginas. Não é permitida a
+      reprodução, a adaptação ou o uso comercial do conteúdo sem autorização
+      prévia e por escrito.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="uso-adequado"><span>05</span> Uso adequado do site</h2>
+    <p>
+      Ao navegar por este site, você se compromete a não utilizar o conteúdo de
+      forma ilícita e a não praticar atos que comprometam a segurança, a
+      disponibilidade ou o funcionamento das páginas, como tentativas de acesso
+      não autorizado ou interferências indevidas.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="links-externos"><span>06</span> Links externos</h2>
+    <p>
+      Este site oferece links para canais externos, como WhatsApp, Instagram e
+      YouTube. Esses serviços são operados por terceiros e possuem termos e
+      políticas próprios, pelos quais não somos responsáveis. A presença dos
+      links não implica endosso a todo o conteúdo dessas plataformas.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="imagens"><span>07</span> Imagens e histórias de participantes</h2>
+    <p>
+      Imagens de participantes e seus relatos só são publicados com autorização.
+      Se você autorizou o uso da sua história ou imagem e deseja rever essa
+      decisão ou solicitar a remoção, basta entrar em contato com a nossa equipe.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="alteracoes"><span>08</span> Alterações destes Termos</h2>
+    <p>
+      Podemos atualizar estes Termos a qualquer momento, para refletir mudanças
+      no site ou na legislação. A versão vigente é sempre a publicada nesta
+      página, com a data indicada acima. Recomendamos revisá-la periodicamente.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="legislacao"><span>09</span> Legislação aplicável</h2>
+    <p>
+      Estes Termos são regidos pelas leis da República Federativa do Brasil.
+      Eventuais controvérsias serão solucionadas preferencialmente por meio de
+      diálogo; persistindo, ficam submetidas ao foro competente, nos termos da
+      legislação brasileira.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="contato"><span>10</span> Contato</h2>
+    <p>
+      Dúvidas sobre estes Termos ou sobre o Programa Mulheres Plenas podem ser
+      enviadas pelos canais abaixo.
+    </p>
+    <div class="legal-actions">
+      <a
+        class="btn btn--primary"
+        href={whatsappUrl(termsMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Falar com a equipe
+        <Icon name="arrow-up-right" size={14} class="icon--diagonal" />
+      </a>
+      <a class="btn btn--outline" href={withBase('/politica-de-privacidade/')}>
+        Ver Política de Privacidade
+      </a>
+    </div>
+  </section>
+</LegalLayout>

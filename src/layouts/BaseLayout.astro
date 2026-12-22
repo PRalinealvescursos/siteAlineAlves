@@ -1,0 +1,155 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import {
+  absoluteUrl,
+  normalizeRoute,
+  site,
+  stripBase,
+  withBase,
+} from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/og-image.jpg',
+  noindex = false,
+} = Astro.props;
+
+const routePath = normalizeRoute(stripBase(Astro.url.pathname));
+const isHome = routePath === '/';
+const canonical = absoluteUrl(routePath);
+const fullTitle = isHome ? title : `${title} | ${site.name}`;
+const ogImage = absoluteUrl(image);
+const homeUrl = absoluteUrl('/');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      url: homeUrl,
+      name: site.name,
+      description: site.description,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${homeUrl}#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${homeUrl}#organization`,
+      name: site.name,
+      alternateName: site.project,
+      url: homeUrl,
+      logo: absoluteUrl('/favicon.svg'),
+      description: site.description,
+      founder: { '@id': `${homeUrl}#aline` },
+      sameAs: [site.social.instagram, site.social.youtube],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${homeUrl}#aline`,
+      name: 'Aline Alves',
+      honorificPrefix: 'Pra.',
+      jobTitle: 'Pastora, terapeuta e mentora de mulheres',
+      description:
+        'Filha amada, esposa, mãe, pastora, empresária, terapeuta e mentora de mulheres com mais de 10 anos de experiência, criadora do Programa Mulheres Plenas.',
+      url: `${homeUrl}#sobre`,
+      worksFor: { '@id': `${homeUrl}#organization` },
+      sameAs: [site.social.instagram, site.social.youtube],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR" data-page={isHome ? 'home' : 'internal'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#f7f1e9" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="Pra. Aline Alves" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+
+    <link
+      rel="preload"
+      href={withBase('/fonts/cormorant-garamond-latin-wght-normal.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={withBase('/fonts/cormorant-garamond-latin-wght-italic.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={withBase('/fonts/montserrat-latin-wght-normal.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Open Graph / redes sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mulheres Plenas — Descubra a mulher que Deus criou para você ser. Por Pra. Aline Alves."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
+
+    <!-- Ativa os estados iniciais de animação apenas quando o JavaScript está disponível -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+    <Header solid={!isHome} />
+
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script src="../scripts/main.js"></script>
+  </body>
+</html>

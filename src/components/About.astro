@@ -1,0 +1,387 @@
+---
+import { Image } from 'astro:assets';
+import alinePortrait from '../assets/images/aline-alves.png';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section class="about section section--white" id="sobre" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__media" data-reveal="left">
+        <div class="about__outline" aria-hidden="true"></div>
+
+        <div class="about__frame">
+          <span class="about__watermark" aria-hidden="true">Aline</span>
+          <div class="about__portrait">
+            <Image
+              src={alinePortrait}
+              alt="Retrato editorial da Pra. Aline Alves com óculos de grau, sorrindo e apoiando o queixo na mão."
+              widths={[420, 640, 899]}
+              sizes="(min-width: 960px) 52vw, (min-width: 560px) 96vw, 150vw"
+              format="webp"
+              quality={86}
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="about__badge" aria-label="Mais de 10 anos de experiência">
+          <strong>10<span>+</span></strong>
+          <span>anos de<br />experiência</span>
+        </div>
+
+        <span class="about__vertical" aria-hidden="true">Pra. Aline Alves</span>
+      </div>
+
+      <div class="about__content">
+        <div class="chapter" data-reveal>
+          <span class="chapter__num">01</span>
+          <span class="chapter__label">Quem é</span>
+          <span class="chapter__line" aria-hidden="true"></span>
+        </div>
+
+        <h2 class="about__title" id="about-title" data-reveal style="--reveal-delay: 70ms">
+          Uma história transformada para conduzir outras mulheres à
+          <em>plenitude.</em>
+        </h2>
+
+        <p class="about__lead" data-reveal style="--reveal-delay: 140ms">
+          Filha amada, esposa, mãe, pastora, empresária, terapeuta e mentora de
+          mulheres. Há mais de dez anos, a Pra. Aline Alves caminha ao lado de
+          mulheres que desejam reconhecer sua identidade em Cristo e viver o
+          propósito para o qual foram criadas.
+        </p>
+
+        <p class="about__text" data-reveal style="--reveal-delay: 200ms">
+          A partir da própria experiência de vida, encontrou em Cristo a
+          transformação que hoje testemunha. Foi nesse encontro que nasceu o
+          desejo de conduzir outras mulheres à mesma descoberta.
+        </p>
+
+        <blockquote class="about__quote" data-reveal style="--reveal-delay: 260ms">
+          <p>
+            “Minha missão é conduzir você a experimentar uma transformação
+            pessoal de grande impacto.”
+          </p>
+          <footer>
+            <span class="about__signature">Aline Alves</span>
+            <span class="about__role">Pastora, terapeuta e mentora de mulheres</span>
+          </footer>
+        </blockquote>
+
+        <div class="about__footer" data-reveal style="--reveal-delay: 320ms">
+          <span class="about__social-label">Acompanhe a Aline</span>
+          <div class="about__social">
+            <a
+              class="link-underline"
+              href={site.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="instagram" size={16} />
+              Instagram
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+            <a
+              class="link-underline"
+              href={site.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="youtube" size={16} />
+              YouTube
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    overflow: clip;
+    background-color: var(--white);
+  }
+
+  .about__grid {
+    display: grid;
+    gap: 4rem;
+  }
+
+  .about__media {
+    position: relative;
+    width: min(100%, 26rem);
+    margin-inline: auto;
+    padding: 0.85rem 0.85rem 0 0;
+  }
+
+  .about__outline {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 1.3rem;
+    left: 1.5rem;
+    border: 1px solid rgba(166, 139, 114, 0.48);
+    border-radius: 999px 999px 14px 14px;
+    pointer-events: none;
+  }
+
+  .about__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 14px 14px;
+    background: linear-gradient(165deg, #f6ece7 0%, #ecd9d2 52%, #dcc1b8 100%);
+    box-shadow: 0 38px 68px -44px rgba(73, 61, 57, 0.48);
+  }
+
+  .about__frame::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .about__watermark {
+    position: absolute;
+    top: 11%;
+    left: 50%;
+    color: rgba(255, 255, 255, 0.38);
+    font-family: var(--font-display);
+    font-size: clamp(6.5rem, 19vw, 11.5rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .about__portrait {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .about__portrait :global(img) {
+    position: absolute;
+    top: 3.8%;
+    left: 50%;
+    width: 168%;
+    max-width: none;
+    height: auto;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 26px 28px rgba(73, 61, 57, 0.16));
+  }
+
+  .about__badge {
+    position: absolute;
+    right: -0.15rem;
+    bottom: 2rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 8px;
+    background-color: var(--brown);
+    color: var(--off-white);
+    box-shadow: 0 22px 40px -24px rgba(58, 48, 44, 0.75);
+  }
+
+  .about__badge strong {
+    display: inline-flex;
+    align-items: flex-start;
+    font-family: var(--font-display);
+    font-size: 2.65rem;
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+  }
+
+  .about__badge strong span {
+    margin-top: -0.08em;
+    margin-left: 0.06em;
+    color: var(--rose);
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .about__badge > span {
+    color: rgba(247, 241, 233, 0.82);
+    font-size: 0.55rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .about__vertical {
+    display: none;
+  }
+
+  .about__title {
+    margin-bottom: 1.45rem;
+    font-size: clamp(2.45rem, 5.2vw, 3.95rem);
+    line-height: 1.02;
+  }
+
+  .about__lead {
+    margin-bottom: 1.15rem;
+    color: var(--brown);
+    font-size: 0.99rem;
+    line-height: 1.86;
+  }
+
+  .about__text {
+    max-width: 35rem;
+    margin-bottom: 0.5rem;
+    color: var(--taupe);
+    font-size: 0.95rem;
+    line-height: 1.86;
+  }
+
+  .about__quote {
+    margin-top: 2rem;
+    padding: 0.15rem 0 0.15rem 1.35rem;
+    border-left: 1px solid var(--champagne);
+  }
+
+  .about__quote p {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 1.92rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: -0.006em;
+    color: var(--brown);
+  }
+
+  .about__quote footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 1rem;
+  }
+
+  .about__signature {
+    font-family: var(--font-display);
+    font-size: 1.52rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--brown);
+  }
+
+  .about__role {
+    color: var(--taupe);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .about__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.95rem 1.6rem;
+    margin-top: 2.1rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .about__social-label {
+    color: var(--taupe);
+    font-size: 0.57rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .about__social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .about__social .link-underline {
+    font-size: 0.65rem;
+    letter-spacing: 0.11em;
+  }
+
+  @media (min-width: 560px) {
+    .about__media {
+      padding: 1rem 1.15rem 0 0;
+    }
+
+    .about__badge {
+      right: -1rem;
+      bottom: 2.4rem;
+      padding: 1.1rem 1.25rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .about__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: center;
+      column-gap: clamp(1.25rem, 2vw, 2rem);
+    }
+
+    .about__media {
+      grid-column: 1 / span 5;
+      width: 100%;
+      margin-inline: 0;
+      padding: 1.1rem 1.4rem 0 0;
+    }
+
+    .about__content {
+      grid-column: 7 / span 6;
+    }
+
+    .about__outline {
+      bottom: 1.8rem;
+      left: 2rem;
+    }
+
+    .about__badge {
+      right: -0.3rem;
+      bottom: 2.8rem;
+    }
+
+    .about__vertical {
+      position: absolute;
+      top: 42%;
+      left: -2.2rem;
+      display: block;
+      color: var(--taupe);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg) translateY(50%);
+      opacity: 0.85;
+    }
+  }
+
+  @media (min-width: 1240px) {
+    .about__media {
+      grid-column: 1 / span 5;
+      padding-right: 1.8rem;
+    }
+
+    .about__content {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>

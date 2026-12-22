@@ -1,0 +1,50 @@
+---
+import Mark from './Mark.astro';
+
+interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: className = '' } = Astro.props;
+---
+
+<div class:list={['seal', className]} aria-hidden="true">
+  <svg class="seal__ring" viewBox="0 0 140 140">
+    <defs>
+      <path
+        id={id}
+        d="M 70,70 m -53,0 a 53,53 0 1,1 106,0 a 53,53 0 1,1 -106,0"></path>
+    </defs>
+    <circle
+      cx="70"
+      cy="70"
+      r="68"
+      fill="none"
+      stroke="currentColor"
+      stroke-opacity="0.26"
+      stroke-width="0.8"></circle>
+    <circle
+      cx="70"
+      cy="70"
+      r="38"
+      fill="none"
+      stroke="currentColor"
+      stroke-opacity="0.2"
+      stroke-width="0.8"></circle>
+    <text
+      fill="currentColor"
+      font-family="Montserrat, sans-serif"
+      font-size="7.4"
+      font-weight="600"
+      letter-spacing="1.62"
+    >
+      <textPath href={`#${id}`} startOffset="50%" text-anchor="middle">
+        FÉ · IDENTIDADE · PROPÓSITO · TRANSFORMAÇÃO ·
+      </textPath>
+    </text>
+  </svg>
+  <span class="seal__center">
+    <Mark />
+  </span>
+</div>

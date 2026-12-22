@@ -1,0 +1,427 @@
+---
+import { Image } from 'astro:assets';
+import depoimentosImg from '../assets/images/depoimentos-biblia.jpg';
+import Icon from './Icon.astro';
+import { testimonials, whatsappUrl } from '../data/site';
+
+const shareMessage =
+  'Olá! Vim pelo site Mulheres Plenas e gostaria de compartilhar minha experiência com o programa.';
+---
+
+<section
+  class="testimonials section section--paper"
+  id="depoimentos"
+  aria-labelledby="testimonials-title"
+>
+  <div class="container">
+    <div class="chapter" data-reveal>
+      <span class="chapter__num">04</span>
+      <span class="chapter__label">Depoimentos</span>
+      <span class="chapter__line" aria-hidden="true"></span>
+    </div>
+
+    <div class="testimonials__head">
+      <h2 class="testimonials__title" id="testimonials-title" data-reveal>
+        Histórias que começam com um <em>sim.</em>
+      </h2>
+      <div class="testimonials__intro" data-reveal style="--reveal-delay: 120ms">
+        <Icon name="sparkle" size={15} class="testimonials__star" />
+        <p>
+          A transformação que Deus realiza em cada vida merece ser contada.
+          Este é o espaço para ouvir, com reverência, mulheres que decidiram
+          caminhar.
+        </p>
+      </div>
+    </div>
+
+    {
+      testimonials.length > 0 ? (
+        <ul class="testimonials__grid" role="list">
+          {testimonials.map((item, index) => (
+            <li
+              class="testimonial"
+              data-reveal
+              style={`--reveal-delay: ${index * 80}ms`}
+            >
+              <figure class="testimonial__figure">
+                <span class="testimonial__mark" aria-hidden="true">
+                  “
+                </span>
+                <blockquote class="testimonial__quote">
+                  <p>{item.quote}</p>
+                </blockquote>
+                <figcaption class="testimonial__author">
+                  {item.image && (
+                    <img
+                      class="testimonial__avatar"
+                      src={item.image}
+                      alt=""
+                      width="52"
+                      height="52"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <span class="testimonial__author-text">
+                    <strong>{item.name}</strong>
+                    {item.meta && <small>{item.meta}</small>}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="testimonials__empty">
+          <figure class="testimonials__figure" data-reveal="left">
+            <div class="testimonials__frame">
+              <Image
+                src={depoimentosImg}
+                alt="Bíblia aberta sobre uma mesa clara, ao lado de uma xícara de porcelana e um ramo de oliveira."
+                widths={[520, 800, 1100]}
+                sizes="(min-width: 1024px) 54vw, 92vw"
+                format="webp"
+                quality={82}
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="testimonials__figure-tag">
+              <span class="testimonials__figure-dot" aria-hidden="true"></span>
+              Espaço reservado para histórias reais
+            </figcaption>
+          </figure>
+
+          <div class="testimonials__note" data-reveal="right">
+            <span class="testimonials__note-label">
+              <Icon name="sparkle" size={13} />
+              Em preparo
+            </span>
+            <h3 class="testimonials__note-title">
+              Novas histórias estão sendo <em>escritas.</em>
+            </h3>
+            <p class="testimonials__note-text">
+              Em breve, este espaço reunirá relatos reais de mulheres que
+              viveram o Mulheres Plenas — compartilhados com autorização e
+              cuidado com cada história.
+            </p>
+            <a
+              class="link-underline testimonials__note-link"
+              href={whatsappUrl(shareMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Já participou? Conte para nós
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    overflow: clip;
+    background-color: var(--off-white);
+  }
+
+  /* Fio vertical decorativo, como uma margem de livro */
+  .testimonials::before {
+    content: '';
+    position: absolute;
+    top: var(--section-space);
+    bottom: var(--section-space);
+    left: clamp(0.65rem, 2.6vw, 2.75rem);
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      var(--line) 12%,
+      var(--line) 88%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .testimonials__head {
+    display: grid;
+    gap: 1.6rem;
+    margin-bottom: clamp(2.6rem, 4.8vw, 4.1rem);
+  }
+
+  .testimonials__title {
+    max-width: 16ch;
+    font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  }
+
+  .testimonials__intro {
+    align-self: end;
+    max-width: 27rem;
+    padding-left: 1.4rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .testimonials__star {
+    margin-bottom: 0.8rem;
+    color: var(--champagne);
+  }
+
+  .testimonials__intro p {
+    color: var(--taupe);
+    font-size: 0.95rem;
+    line-height: 1.86;
+  }
+
+  /* ----- Estado vazio: convite editorial ----- */
+  .testimonials__empty {
+    display: grid;
+    gap: 0;
+  }
+
+  .testimonials__figure {
+    position: relative;
+    margin: 0;
+  }
+
+  .testimonials__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    background-color: var(--rose-mist);
+    box-shadow: 0 34px 60px -42px rgba(73, 61, 57, 0.45);
+  }
+
+  .testimonials__frame::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: calc(var(--radius-md) - 4px);
+    pointer-events: none;
+  }
+
+  .testimonials__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+    filter: saturate(0.68) sepia(0.2) contrast(0.97) brightness(1.02);
+    transition: transform 1.6s var(--ease);
+  }
+
+  .testimonials__figure:hover .testimonials__frame :global(img) {
+    transform: scale(1.03);
+  }
+
+  .testimonials__figure-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1rem;
+    color: var(--taupe);
+    font-size: 0.58rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .testimonials__figure-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--champagne);
+  }
+
+  .testimonials__note {
+    position: relative;
+    z-index: 2;
+    margin-top: 1.75rem;
+    padding: 1.75rem 1.5rem 1.8rem;
+    border: 1px solid rgba(166, 139, 114, 0.24);
+    border-radius: var(--radius-md);
+    background-color: var(--white);
+    box-shadow: 0 30px 54px -36px rgba(73, 61, 57, 0.42);
+  }
+
+  .testimonials__note-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+    color: var(--taupe);
+    font-size: 0.6rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .testimonials__note-label :global(.icon) {
+    color: var(--champagne);
+  }
+
+  .testimonials__note-title {
+    margin-bottom: 0.85rem;
+    font-size: clamp(1.85rem, 2.9vw, 2.4rem);
+    line-height: 1.06;
+  }
+
+  .testimonials__note-text {
+    margin-bottom: 1.45rem;
+    color: var(--taupe);
+    font-size: 0.93rem;
+    line-height: 1.84;
+  }
+
+  .testimonials__note-link {
+    font-size: 0.65rem;
+    letter-spacing: 0.11em;
+  }
+
+  /* ----- Quando houver depoimentos reais ----- */
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .testimonial {
+    display: flex;
+  }
+
+  .testimonial__figure {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: clamp(1.6rem, 2.6vw, 2.4rem);
+    border: 1px solid rgba(166, 139, 114, 0.24);
+    border-radius: var(--radius-md);
+    background-color: var(--white);
+    box-shadow: 0 28px 50px -40px rgba(73, 61, 57, 0.4);
+  }
+
+  .testimonial__mark {
+    display: block;
+    height: 2.1rem;
+    color: var(--rose);
+    font-family: var(--font-display);
+    font-size: 3.9rem;
+    font-weight: 500;
+    line-height: 0.9;
+  }
+
+  .testimonial__quote {
+    flex: 1;
+    margin: 0.5rem 0 1.6rem;
+  }
+
+  .testimonial__quote p {
+    color: var(--brown);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 1.62rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.36;
+  }
+
+  .testimonial__author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .testimonial__avatar {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .testimonial__author-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .testimonial__author strong {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--brown);
+  }
+
+  .testimonial__author small {
+    color: var(--taupe);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 640px) {
+    .testimonials__empty {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: end;
+    }
+
+    .testimonials__note {
+      margin-top: 0;
+      margin-bottom: 2.35rem;
+      margin-left: -2.2rem;
+      padding: 2rem 1.85rem 2.05rem;
+    }
+
+    .testimonials__frame {
+      aspect-ratio: 5 / 4;
+    }
+
+    .testimonials__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .testimonials__head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+      column-gap: clamp(1.5rem, 2.2vw, 2.25rem);
+    }
+
+    .testimonials__title {
+      grid-column: 1 / span 7;
+      font-size: clamp(3rem, 4.7vw, 4.4rem);
+    }
+
+    .testimonials__intro {
+      grid-column: 9 / span 4;
+      margin-bottom: 0.4rem;
+    }
+
+    .testimonials__empty {
+      grid-template-columns: minmax(0, 7.2fr) minmax(0, 4.8fr);
+    }
+
+    .testimonials__frame {
+      aspect-ratio: 16 / 11;
+    }
+
+    .testimonials__note {
+      margin-left: -4.25rem;
+      margin-bottom: 3.2rem;
+      padding: 2.3rem 2.15rem 2.35rem;
+    }
+
+    .testimonials__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

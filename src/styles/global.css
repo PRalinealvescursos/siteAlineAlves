@@ -1,0 +1,676 @@
+/* ==========================================================================
+   Mulheres Plenas — Fundamentos visuais
+   Paleta, tipografia, componentes globais e utilidades.
+   ========================================================================== */
+
+/* Cormorant Garamond (variável, subset latino) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('/fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Montserrat (variável, subset latino) */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/montserrat-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/montserrat-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
+   Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --off-white: #f7f1e9;
+  --white: #ffffff;
+  --rose: #d9bdb5;
+  --champagne: #a68b72;
+  --taupe: #75675e;
+  --brown: #493d39;
+  --brown-deep: #3a302c;
+
+  --rose-soft: #ecdcd6;
+  --rose-mist: #f3e8e3;
+  --line: rgba(166, 139, 114, 0.32);
+  --line-soft: rgba(166, 139, 114, 0.2);
+  --line-light: rgba(247, 241, 233, 0.22);
+  --text-soft: var(--taupe);
+  --text-on-dark: rgba(247, 241, 233, 0.76);
+
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype',
+    Georgia, serif;
+  --font-body: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --container: 1320px;
+  --gutter: clamp(1.35rem, 4.5vw, 3.75rem);
+  --section-space: clamp(5.25rem, 10.5vw, 9.5rem);
+  --header-height: 82px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --shadow-soft: 0 28px 60px -36px rgba(73, 61, 57, 0.45);
+  --shadow-lift: 0 20px 44px -24px rgba(73, 61, 57, 0.42);
+}
+
+/* --------------------------------------------------------------------------
+   Reset e base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 12px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--off-white);
+  color: var(--brown);
+  font-family: var(--font-body);
+  font-size: 0.97rem;
+  font-weight: 400;
+  line-height: 1.78;
+  letter-spacing: 0.002em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Textura sutil de papel — dá tactilidade ao off-white sem custo de imagem */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--rose);
+  color: var(--brown);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* O conteúdo principal recebe foco pelo link "pular para o conteúdo" */
+main:focus {
+  outline: none;
+}
+
+.section--dark :focus-visible,
+.site-footer :focus-visible,
+.cta :focus-visible {
+  outline-color: var(--brown);
+}
+
+.section--dark :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--off-white);
+}
+
+/* --------------------------------------------------------------------------
+   Tipografia
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--brown);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 5.1vw, 4.35rem);
+  line-height: 1.01;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+
+h1 em,
+h2 em,
+h3 em,
+.display-italic {
+  font-style: italic;
+  font-weight: 500;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: 1040px;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+}
+
+.section--paper {
+  background-color: var(--off-white);
+}
+
+.section--white {
+  background-color: var(--white);
+}
+
+.section--dark {
+  background-color: var(--brown);
+  color: var(--off-white);
+}
+
+.section--dark h1,
+.section--dark h2,
+.section--dark h3 {
+  color: var(--off-white);
+}
+
+/* Cabeçalho editorial de capítulo: número + rótulo + fio */
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: clamp(1.5rem, 2.4vw, 2.15rem);
+  color: var(--taupe);
+}
+
+.chapter__num {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--taupe);
+}
+
+.chapter__label {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.chapter__line {
+  flex: 1;
+  height: 1px;
+  min-width: 1.5rem;
+  background: linear-gradient(90deg, var(--line), rgba(166, 139, 114, 0));
+}
+
+.chapter--light {
+  color: var(--rose);
+}
+
+.chapter--light .chapter__num {
+  color: var(--rose);
+}
+
+.chapter--light .chapter__line {
+  background: linear-gradient(90deg, var(--line-light), rgba(247, 241, 233, 0));
+}
+
+/* --------------------------------------------------------------------------
+   Botões e links de ação
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.1rem;
+  padding: 0.95rem 1.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+  transition:
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.btn .icon {
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+
+.btn:hover .icon--diagonal {
+  transform: translate(2px, -2px);
+}
+
+.btn:hover .icon--arrow {
+  transform: translateX(4px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background-color: var(--brown);
+  color: var(--off-white);
+  box-shadow: 0 16px 32px -22px rgba(73, 61, 57, 0.8);
+}
+
+.btn--primary:hover {
+  background-color: var(--brown-deep);
+  box-shadow: 0 20px 36px -22px rgba(73, 61, 57, 0.85);
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: rgba(73, 61, 57, 0.26);
+  color: var(--brown);
+}
+
+.btn--outline:hover {
+  background-color: var(--brown);
+  border-color: var(--brown);
+  color: var(--off-white);
+  transform: translateY(-2px);
+}
+
+.btn--light {
+  background-color: var(--off-white);
+  color: var(--brown);
+}
+
+.btn--light:hover {
+  background-color: var(--rose);
+  transform: translateY(-2px);
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  border-color: rgba(247, 241, 233, 0.34);
+  color: var(--off-white);
+}
+
+.btn--outline-light:hover {
+  background-color: var(--off-white);
+  border-color: var(--off-white);
+  color: var(--brown);
+  transform: translateY(-2px);
+}
+
+.btn--lg {
+  min-height: 3.55rem;
+  padding: 1.05rem clamp(1.15rem, 4.4vw, 1.95rem);
+  font-size: clamp(0.64rem, 2.8vw, 0.7rem);
+  letter-spacing: 0.13em;
+}
+
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.15rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.35;
+  transform-origin: left;
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.link-underline:hover::after {
+  opacity: 0.9;
+  transform: scaleX(1.04);
+}
+
+.link-underline .icon {
+  transition: transform 0.35s var(--ease);
+}
+
+.link-underline:hover .icon {
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   Logo e marca
+   -------------------------------------------------------------------------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  color: var(--brown);
+  line-height: 1;
+  transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+  opacity: 0.82;
+}
+
+.logo__mark {
+  flex: none;
+  width: 2.35rem;
+  height: 2.35rem;
+  color: var(--champagne);
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.logo__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: currentColor;
+  white-space: nowrap;
+}
+
+.logo__sub {
+  margin-top: 0.28rem;
+  font-family: var(--font-body);
+  font-size: 0.52rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+.logo--light {
+  color: var(--off-white);
+}
+
+.logo--light .logo__mark {
+  color: var(--rose);
+}
+
+.logo--light .logo__sub {
+  color: rgba(247, 241, 233, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   Selo circular (assinatura visual)
+   -------------------------------------------------------------------------- */
+.seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7.9rem;
+  height: 7.9rem;
+  border-radius: 50%;
+  background-color: var(--off-white);
+  color: var(--brown);
+  box-shadow:
+    0 0 0 1px rgba(166, 139, 114, 0.28),
+    0 18px 36px -20px rgba(73, 61, 57, 0.5);
+}
+
+.seal__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: seal-spin 60s linear infinite;
+}
+
+.seal__center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  color: var(--champagne);
+}
+
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Acessibilidade
+   -------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 3000;
+  padding: 0.85rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--brown);
+  color: var(--off-white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.3s var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Revelação suave ao rolar (ativada apenas com JavaScript)
+   -------------------------------------------------------------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 1s var(--ease),
+    transform 1s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal='left'] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.js [data-reveal='right'] {
+  transform: translate3d(28px, 0, 0);
+}
+
+.js [data-reveal='fade'] {
+  transform: none;
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+   Movimento reduzido
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .seal__ring {
+    animation: none;
+  }
+}
