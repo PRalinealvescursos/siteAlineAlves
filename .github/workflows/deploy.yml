@@ -24,10 +24,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Descobre automaticamente a URL e a base do GitHub Pages
-      # (site de projeto: https://usuario.github.io/<repo>/ ou domínio próprio)
+      # Inicializa o ambiente do GitHub Pages para o deploy via Actions
       - name: Configurar GitHub Pages
-        id: pages
         uses: actions/configure-pages@v6
 
       - name: Configurar Node.js
@@ -45,8 +43,11 @@ jobs:
       - name: Build do site
         run: npm run build
         env:
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # O domínio oficial é servido na raiz do GitHub Pages.
+          # Definimos origem e base explicitamente para que CSS, fontes,
+          # imagens, canonical, OG, sitemap e robots usem / e alinealves.com.br.
+          SITE_URL: https://alinealves.com.br
+          BASE_PATH: /
 
       - name: Enviar artefato do GitHub Pages
         uses: actions/upload-pages-artifact@v5

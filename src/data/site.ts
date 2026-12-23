@@ -16,7 +16,7 @@ const basePath = (() => {
 })();
 
 /** Origem pública do site, sem barra final (definida em astro.config.mjs via `site`). */
-const siteUrl = (import.meta.env.SITE || 'https://mulheresplenas.com.br').replace(
+const siteUrl = (import.meta.env.SITE || 'https://alinealves.com.br').replace(
   /\/+$/,
   '',
 );

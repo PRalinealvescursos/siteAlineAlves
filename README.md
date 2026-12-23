@@ -2,7 +2,7 @@
 
 Site institucional do **Programa Mulheres Plenas / Projeto Despertar**, liderado pela **Pra. Aline Alves**. Uma experiência editorial, feminina e acolhedora que apresenta a história da Aline, o propósito do projeto, o programa e os canais de contato — preservando a identidade cristã e a autoridade de mais de dez anos de ministério.
 
-> **Publicação:** pronto para o GitHub Pages (workflow automático em `.github/workflows/deploy.yml`) e para qualquer hospedagem estática. O domínio padrão local é o provisório `https://mulheresplenas.com.br`; no GitHub Pages o endereço e a base são detectados automaticamente. Veja [Publicação no GitHub Pages](#publicação-no-github-pages).
+> **Publicação:** site oficial em **https://alinealves.com.br**, publicado no GitHub Pages via workflow automático (`.github/workflows/deploy.yml`) e compatível com qualquer hospedagem estática. Veja [Publicação no GitHub Pages](#publicação-no-github-pages).
 
 ---
 
@@ -13,7 +13,7 @@ Site institucional do **Programa Mulheres Plenas / Projeto Despertar**, liderado
 - **JavaScript mínimo** em `src/scripts/main.js`: animações de entrada, estado do cabeçalho, menu móvel acessível e scrollspy.
 - **Fontes self-hosted** (variáveis, subconjunto latino): Cormorant Garamond e Montserrat, em `public/fonts/`.
 - **Imagens otimizadas** no build pelo componente `<Image />` do Astro (AVIF/WebP responsivos).
-- **Deploy contínuo** no GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`), com suporte automático a site de projeto (`usuario.github.io/repo/`) e a domínio próprio.
+- **Deploy contínuo** no GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`), configurado para o domínio próprio `alinealves.com.br` na raiz (`/`).
 
 ## Requisitos
 
@@ -38,10 +38,10 @@ O código se adapta ao endereço onde o site será publicado por meio de duas va
 
 | Variável    | Para que serve                          | Padrão (local)                   |
 | ----------- | --------------------------------------- | -------------------------------- |
-| `SITE_URL`  | Origem pública usada em canonical, OG, JSON-LD e sitemap | `https://mulheresplenas.com.br` |
+| `SITE_URL`  | Origem pública usada em canonical, OG, JSON-LD e sitemap | `https://alinealves.com.br` |
 | `BASE_PATH` | Subpasta pública do site (ex.: `/siteAlineAlves`) | `/`                              |
 
-No GitHub Pages o workflow preenche as duas automaticamente. Para simular localmente um site de projeto:
+No GitHub Pages o workflow define `SITE_URL=https://alinealves.com.br` e `BASE_PATH=/` explicitamente (o domínio próprio é servido na raiz, não em `/siteAlineAlves/`). Para simular localmente um site de projeto em subpasta:
 
 ```powershell
 $env:SITE_URL='https://usuario.github.io'; $env:BASE_PATH='/siteAlineAlves'; npm run build
@@ -58,6 +58,7 @@ public/
   apple-touch-icon.png   ícone para iOS (180×180)
   og-image.jpg           imagem de compartilhamento (1200×630)
   .nojekyll              impede o processamento Jekyll no GitHub Pages
+  CNAME                  domínio próprio (alinealves.com.br)
 src/
   assets/images/         retrato da Aline (PNG transparente) e fotos editoriais
   components/            componentes reutilizáveis (.astro), um por seção
@@ -139,11 +140,9 @@ O site **não inventa** módulos, carga horária, duração, preço ou metodolog
 
 ### Domínio oficial
 
-- **No GitHub Pages:** o endereço e a base vêm do próprio GitHub (`SITE_URL` e `BASE_PATH` são definidos pelo workflow). Se um domínio próprio for configurado em *Settings → Pages → Custom domain*, o build seguinte já passa a usá-lo automaticamente em canonical, Open Graph, JSON-LD, sitemap e robots.
-- **Endereço padrão para builds locais:** `https://mulheresplenas.com.br` está definido como fallback em `astro.config.mjs` (`normalizeSite`) e `src/data/site.ts` (`siteUrl`). Se o domínio oficial for outro, atualize os dois.
+- **No GitHub Pages:** `SITE_URL=https://alinealves.com.br` e `BASE_PATH=/` são definidos no workflow `.github/workflows/deploy.yml`, e `public/CNAME` mantém o domínio registrado no Pages. Assim, CSS, fontes, imagens, canonical, Open Graph, JSON-LD, sitemap e robots usam a raiz do domínio próprio.
+- **Endereço padrão para builds locais:** `https://alinealves.com.br` está definido como fallback em `astro.config.mjs` (`normalizeSite`) e `src/data/site.ts` (`siteUrl`). Se o domínio oficial mudar, atualize os dois, o workflow e `public/CNAME`.
 - **Builds manuais em outra hospedagem:** defina `SITE_URL` (e `BASE_PATH`, se o site ficar em uma subpasta) antes de `npm run build`.
-
-Se o domínio oficial for diferente de `mulheresplenas.com.br`, vale também revisar os textos das páginas legais que mencionam o endereço do site.
 
 ### Páginas legais
 
@@ -248,14 +247,13 @@ O workflow usa `actions/configure-pages` para descobrir sozinho a URL e a base d
 
 > O repositório pode ser público ou privado. O GitHub Pages em repositórios privados depende do plano da conta (o Pages público é gratuito em contas gratuitas).
 
-### Domínio próprio (opcional, ex.: `mulheresplenas.com.br`)
+### Domínio próprio (`alinealves.com.br`)
 
-1. Em **Settings → Pages → Custom domain**, informe o domínio (ex.: `www.mulheresplenas.com.br`) e salve.
-2. No painel de DNS do domínio, crie os registros indicados pelo GitHub:
-   - `www` → `CNAME` apontando para `<usuario>.github.io`
-   - domínio raiz (`@`) → registros `A` para `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (ou `ALIAS`/`ANAME` para `<usuario>.github.io`)
-3. Aguarde a propagação do DNS e marque **Enforce HTTPS**.
-4. Rode o workflow novamente (ou faça um novo push). O `configure-pages` passa a informar o domínio próprio como origem e a base `/`, e canonical, Open Graph, JSON-LD, sitemap e robots passam a usar `https://<domínio>/`.
+1. Em **Settings → Pages → Custom domain**, o domínio `alinealves.com.br` está configurado.
+2. No DNS, o domínio raiz (`@`) aponta para os IPs do GitHub Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+3. O arquivo `public/CNAME` mantém `alinealves.com.br` no artefato publicado pelo Actions.
+4. Após a propagação, marque **Enforce HTTPS** em *Settings → Pages* para que o GitHub emita/ative o certificado TLS (o HTTPS pode levar alguns minutos para ficar válido).
+5. O workflow define `SITE_URL=https://alinealves.com.br` e `BASE_PATH=/`; o endereço `pralinealvescursos.github.io/siteAlineAlves/` redireciona automaticamente para o domínio próprio.
 
 ### Outras hospedagens estáticas
 

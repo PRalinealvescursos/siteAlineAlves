@@ -4,10 +4,11 @@ import { defineConfig } from 'astro/config';
 /**
  * O mesmo código atende a três cenários:
  *
- * 1. Domínio próprio (padrão): site https://mulheresplenas.com.br e base "/".
- * 2. GitHub Pages (site de projeto): o workflow .github/workflows/deploy.yml
- *    define automaticamente SITE_URL (ex.: https://usuario.github.io) e
- *    BASE_PATH (ex.: /siteAlineAlves), lidos do próprio GitHub Pages.
+ * 1. Domínio oficial (padrão): site https://alinealves.com.br e base "/".
+ *    No GitHub Pages, o workflow .github/workflows/deploy.yml define SITE_URL
+ *    e BASE_PATH explicitamente, pois o domínio próprio é servido na raiz.
+ * 2. Outra hospedagem ou simulação de subpasta: defina SITE_URL e BASE_PATH
+ *    (ex.: https://usuario.github.io e /siteAlineAlves) antes do build.
  * 3. Desenvolvimento local: sem variáveis, usa o padrão e base "/".
  *
  * Todas as URLs internas do projeto passam pelos helpers de src/data/site.ts
@@ -16,7 +17,7 @@ import { defineConfig } from 'astro/config';
 
 /** @param {string | undefined} value */
 function normalizeSite(value) {
-  const raw = (value || 'https://mulheresplenas.com.br').trim();
+  const raw = (value || 'https://alinealves.com.br').trim();
   return raw.replace(/\/+$/, '');
 }
 
