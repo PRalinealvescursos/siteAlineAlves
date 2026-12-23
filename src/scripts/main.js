@@ -4,6 +4,7 @@
  * 2. Estado do cabeçalho ao rolar
  * 3. Menu móvel acessível
  * 4. Destaque do item de navegação conforme a seção visível
+ * 5. Abertura de presente (uma vez, no primeiro hover dos links sociais)
  */
 
 const doc = document.documentElement;
@@ -175,4 +176,21 @@ if (navLinks.length > 0) {
     window.addEventListener('resize', requestUpdate);
     window.addEventListener('load', requestUpdate);
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Abertura de presente no primeiro hover dos links sociais                */
+/* -------------------------------------------------------------------------- */
+if (!prefersReducedMotion) {
+  document.querySelectorAll('[data-gift]').forEach((pill) => {
+    pill.addEventListener(
+      'pointerenter',
+      (event) => {
+        if (event.pointerType === 'touch' || pill.dataset.gifted === 'true') return;
+        pill.dataset.gifted = 'true';
+        pill.classList.add('is-unwrapping');
+        window.setTimeout(() => pill.classList.remove('is-unwrapping'), 1000);
+      },
+    );
+  });
 }

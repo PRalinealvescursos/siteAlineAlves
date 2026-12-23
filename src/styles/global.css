@@ -583,6 +583,125 @@ strong {
   }
 }
 
+/* Órbita discreta ao redor dos ícones sociais (eco do selo do Hero) */
+.social-icon {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.social-icon .icon {
+  position: relative;
+  z-index: 1;
+}
+
+.social-icon__orbit {
+  position: absolute;
+  inset: -0.28rem;
+  border: 1.5px solid transparent;
+  /* Mesma cor do texto de cada pílula: off-white no rodapé, marrom na seção Sobre */
+  border-top-color: color-mix(in srgb, currentColor 92%, transparent);
+  border-right-color: color-mix(in srgb, currentColor 55%, transparent);
+  border-bottom-color: color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 50%;
+  opacity: 1;
+  pointer-events: none;
+  animation: seal-spin 28s linear infinite;
+  transition:
+    border-color 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+a:hover .social-icon__orbit {
+  opacity: 0.65;
+}
+
+/* Abertura de presente: primeira vez que o mouse passa sobre o botão */
+[data-gift] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+[data-gift]::before,
+[data-gift]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 50.5%;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(217, 189, 181, 0.72), rgba(166, 139, 114, 0.28));
+  opacity: 0;
+}
+
+[data-gift]::before {
+  left: 0;
+  border-radius: inherit;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+[data-gift]::after {
+  right: 0;
+  border-radius: inherit;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+[data-gift].is-unwrapping::before {
+  animation: gift-unwrap-left 950ms var(--ease-soft) both;
+}
+
+[data-gift].is-unwrapping::after {
+  animation: gift-unwrap-right 950ms var(--ease-soft) both;
+}
+
+[data-gift].is-unwrapping .social-icon {
+  animation: gift-lift 950ms var(--ease-soft) both;
+}
+
+@keyframes gift-unwrap-left {
+  0%,
+  18% {
+    opacity: 0.96;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-108%) rotate(-9deg);
+  }
+}
+
+@keyframes gift-unwrap-right {
+  0%,
+  18% {
+    opacity: 0.96;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(108%) rotate(9deg);
+  }
+}
+
+@keyframes gift-lift {
+  0%,
+  18% {
+    transform: translateY(0) scale(1);
+  }
+  44% {
+    transform: translateY(-3px) scale(1.14);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* --------------------------------------------------------------------------
    Acessibilidade
    -------------------------------------------------------------------------- */

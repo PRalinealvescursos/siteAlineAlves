@@ -58,11 +58,15 @@ const whatsappHref = whatsappUrl(
           <li>
             <a
               class="site-footer__contact-pill site-footer__contact-pill--primary"
+              data-gift
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="whatsapp" size={15} />
+              <span class="social-icon" aria-hidden="true">
+                <span class="social-icon__orbit"></span>
+                <Icon name="whatsapp" size={15} />
+              </span>
               <span>Fale com a equipe</span>
               <Icon name="arrow-up-right" size={12} />
             </a>
@@ -70,22 +74,30 @@ const whatsappHref = whatsappUrl(
           <li>
             <a
               class="site-footer__contact-pill"
+              data-gift
               href={site.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="instagram" size={15} />
+              <span class="social-icon" aria-hidden="true">
+                <span class="social-icon__orbit"></span>
+                <Icon name="instagram" size={15} />
+              </span>
               <span>@pastoraalinealves</span>
             </a>
           </li>
           <li>
             <a
               class="site-footer__contact-pill"
+              data-gift
               href={site.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="youtube" size={16} />
+              <span class="social-icon" aria-hidden="true">
+                <span class="social-icon__orbit"></span>
+                <Icon name="youtube" size={16} />
+              </span>
               <span>YouTube</span>
             </a>
           </li>

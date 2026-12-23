@@ -93,20 +93,28 @@ import { site } from '../data/site';
           <div class="about__social">
             <a
               class="about__social-link"
+              data-gift
               href={site.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="instagram" size={15} />
+              <span class="social-icon" aria-hidden="true">
+                <span class="social-icon__orbit"></span>
+                <Icon name="instagram" size={15} />
+              </span>
               <span>Instagram</span>
             </a>
             <a
               class="about__social-link"
+              data-gift
               href={site.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="youtube" size={16} />
+              <span class="social-icon" aria-hidden="true">
+                <span class="social-icon__orbit"></span>
+                <Icon name="youtube" size={16} />
+              </span>
               <span>YouTube</span>
             </a>
           </div>
