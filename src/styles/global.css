@@ -75,7 +75,7 @@
 
   --container: 1320px;
   --gutter: clamp(1.35rem, 4.5vw, 3.75rem);
-  --section-space: clamp(5.25rem, 10.5vw, 9.5rem);
+  --section-space: clamp(2.4rem, 4.6vw, 4.4rem);
   --header-height: 82px;
 
   --radius-sm: 6px;

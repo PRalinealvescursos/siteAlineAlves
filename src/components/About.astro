@@ -74,24 +74,22 @@ import { site } from '../data/site';
           <span class="about__social-label">Acompanhe a Aline</span>
           <div class="about__social">
             <a
-              class="link-underline"
+              class="about__social-link"
               href={site.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="instagram" size={16} />
-              Instagram
-              <Icon name="arrow-up-right" size={13} />
+              <Icon name="instagram" size={15} />
+              <span>Instagram</span>
             </a>
             <a
-              class="link-underline"
+              class="about__social-link"
               href={site.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
             >
               <Icon name="youtube" size={16} />
-              YouTube
-              <Icon name="arrow-up-right" size={13} />
+              <span>YouTube</span>
             </a>
           </div>
         </div>
@@ -308,12 +306,49 @@ import { site } from '../data/site';
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.2rem;
+    gap: 0.55rem;
   }
 
-  .about__social .link-underline {
-    font-size: 0.65rem;
+  .about__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.4rem;
+    padding: 0.34rem 0.95rem 0.34rem 0.6rem;
+    border: 1px solid rgba(166, 139, 114, 0.45);
+    border-radius: 999px;
+    background-color: var(--rose-mist);
+    color: var(--brown);
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 600;
+    line-height: 1;
     letter-spacing: 0.11em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.35s var(--ease),
+      border-color 0.35s var(--ease),
+      color 0.35s var(--ease),
+      box-shadow 0.35s var(--ease),
+      transform 0.35s var(--ease);
+  }
+
+  .about__social-link :global(.icon) {
+    flex: none;
+    color: var(--champagne);
+    transition: color 0.35s var(--ease);
+  }
+
+  .about__social-link:hover {
+    border-color: var(--rose);
+    background-color: var(--rose);
+    color: var(--brown-deep);
+    box-shadow: 0 12px 22px -16px rgba(73, 61, 57, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .about__social-link:hover :global(.icon) {
+    color: var(--brown-deep);
   }
 
   @media (min-width: 560px) {

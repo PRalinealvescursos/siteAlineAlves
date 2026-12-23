@@ -35,42 +35,6 @@ const whatsappHref = whatsappUrl(
           Uma iniciativa do <strong>Projeto Despertar</strong>, liderada pela
           Pra. Aline Alves.
         </p>
-
-        <ul class="site-footer__socials" aria-label="Redes sociais">
-          <li>
-            <a
-              class="site-footer__social"
-              href={site.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram da Pra. Aline Alves (abre em nova aba)"
-            >
-              <Icon name="instagram" size={17} />
-            </a>
-          </li>
-          <li>
-            <a
-              class="site-footer__social"
-              href={site.social.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube da Pra. Aline Alves (abre em nova aba)"
-            >
-              <Icon name="youtube" size={18} />
-            </a>
-          </li>
-          <li>
-            <a
-              class="site-footer__social"
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp do Mulheres Plenas (abre em nova aba)"
-            >
-              <Icon name="whatsapp" size={17} />
-            </a>
-          </li>
-        </ul>
       </div>
 
       <nav class="site-footer__col" aria-label="Navegação do rodapé">
@@ -90,39 +54,39 @@ const whatsappHref = whatsappUrl(
 
       <div class="site-footer__col">
         <h3 class="site-footer__title">Contato</h3>
-        <ul class="site-footer__list">
+        <ul class="site-footer__list site-footer__contact-list" aria-label="Contato e redes sociais">
           <li>
             <a
-              class="site-footer__link site-footer__link--strong"
+              class="site-footer__contact-pill site-footer__contact-pill--primary"
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
             >
               <Icon name="whatsapp" size={15} />
-              Fale com a equipe
+              <span>Fale com a equipe</span>
               <Icon name="arrow-up-right" size={12} />
             </a>
           </li>
           <li>
             <a
-              class="site-footer__link"
+              class="site-footer__contact-pill"
               href={site.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
             >
               <Icon name="instagram" size={15} />
-              @pastoraalinealves
+              <span>@pastoraalinealves</span>
             </a>
           </li>
           <li>
             <a
-              class="site-footer__link"
+              class="site-footer__contact-pill"
               href={site.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Icon name="youtube" size={15} />
-              YouTube
+              <Icon name="youtube" size={16} />
+              <span>YouTube</span>
             </a>
           </li>
           {
@@ -254,35 +218,6 @@ const whatsappHref = whatsappUrl(
     font-weight: 600;
   }
 
-  .site-footer__socials {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 1.55rem;
-  }
-
-  .site-footer__social {
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border: 1px solid rgba(217, 189, 181, 0.3);
-    border-radius: 50%;
-    color: var(--rose);
-    transition:
-      background-color 0.35s var(--ease),
-      border-color 0.35s var(--ease),
-      color 0.35s var(--ease),
-      transform 0.35s var(--ease);
-  }
-
-  .site-footer__social:hover {
-    border-color: var(--rose);
-    background-color: var(--rose);
-    color: var(--brown-deep);
-    transform: translateY(-2px);
-  }
-
   .site-footer__title {
     margin-bottom: 1.15rem;
     color: var(--rose);
@@ -323,14 +258,76 @@ const whatsappHref = whatsappUrl(
     transform: translate(2px, -2px);
   }
 
-  .site-footer__link--strong {
-    margin-bottom: 0.25rem;
-    color: var(--off-white);
-    font-weight: 500;
+  .site-footer__contact-list {
+    gap: 0.55rem;
+    justify-items: start;
   }
 
-  .site-footer__link--strong :global(.icon:first-child) {
+  .site-footer__contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    min-height: 2.4rem;
+    padding: 0.34rem 0.85rem 0.34rem 0.55rem;
+    border: 1px solid rgba(217, 189, 181, 0.55);
+    border-radius: 999px;
+    background-color: rgba(217, 189, 181, 0.12);
+    color: var(--off-white);
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.35s var(--ease),
+      border-color 0.35s var(--ease),
+      color 0.35s var(--ease),
+      box-shadow 0.35s var(--ease),
+      transform 0.35s var(--ease);
+  }
+
+  .site-footer__contact-pill :global(.icon) {
+    flex: none;
     color: var(--rose);
+    transition:
+      color 0.35s var(--ease),
+      transform 0.35s var(--ease);
+  }
+
+  .site-footer__contact-pill:hover {
+    border-color: var(--rose);
+    background-color: var(--rose);
+    color: var(--brown-deep);
+    box-shadow: 0 12px 22px -14px rgba(217, 189, 181, 0.8);
+    transform: translateY(-2px);
+  }
+
+  .site-footer__contact-pill:hover :global(.icon) {
+    color: var(--brown-deep);
+  }
+
+  .site-footer__contact-pill:hover :global(.icon--arrow-up-right) {
+    transform: translate(2px, -2px);
+  }
+
+  .site-footer__contact-pill--primary {
+    border-color: var(--rose);
+    background-color: var(--rose);
+    color: var(--brown-deep);
+    letter-spacing: 0.12em;
+  }
+
+  .site-footer__contact-pill--primary :global(.icon) {
+    color: var(--brown-deep);
+  }
+
+  .site-footer__contact-pill--primary:hover {
+    border-color: var(--off-white);
+    background-color: var(--off-white);
+    color: var(--brown-deep);
+    box-shadow: 0 12px 22px -14px rgba(247, 241, 233, 0.6);
   }
 
   .site-footer__hours {
