@@ -48,7 +48,7 @@ export const site = {
     youtube: 'https://www.youtube.com/@pastoraalinealves',
   },
   legal: {
-    updatedAt: '22 de dezembro de 2026',
+    updatedAt: '24 de dezembro de 2026',
   },
 } as const;
 
@@ -116,7 +116,7 @@ export const roles = [
 export type PillarIcon =
   | 'identity'
   | 'faith'
-  | 'self'
+  | 'infinity'
   | 'purpose'
   | 'relationships'
   | 'transformation';
@@ -137,7 +137,7 @@ export const pillars: ReadonlyArray<{
     text: 'Cultivar uma relação viva com Cristo, nutrida pela Palavra e pela oração.',
   },
   {
-    icon: 'self',
+    icon: 'infinity',
     title: 'Autoconhecimento',
     text: 'Olhar para a própria história com verdade, acolhimento e sabedoria.',
   },
